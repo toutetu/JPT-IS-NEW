@@ -66,13 +66,13 @@
           </tr>
         </thead>
         <tbody>
-          @foreach($classes->groupBy('gname') as $gradeName => $gradeClasses)
+          @foreach($classes->groupBy('grade.name') as $gradeName => $gradeClasses)
             @foreach($gradeClasses as $class)
               <tr>
                 @if($loop->first)
                   <td rowspan="{{ $gradeClasses->count() }}">{{ $gradeName }}</td>
                 @endif
-                <td>{{ $class->cname }}</td>
+                <td>{{ $class->name }}</td>
               </tr>
             @endforeach
           @endforeach
