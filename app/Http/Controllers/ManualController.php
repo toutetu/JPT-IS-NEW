@@ -29,6 +29,12 @@ class ManualController extends Controller
             'user' => $user,
         ]);
     }
+
+    public function testAccounts()
+    {
+        // 認証不要でアクセス可能
+        return view('test-accounts');
+    }
 }
 
 

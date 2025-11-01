@@ -109,8 +109,8 @@
                         <p class="mb-0 small text-muted">
                             <i class="fas fa-book"></i> 
                             全てのテストアカウントは
-                            <a href="https://github.com/{{ config('app.github_repo', 'your-repo') }}/blob/main/doc/アプリケーションのマニュアル/テストアカウント一覧.md" target="_blank" class="text-decoration-none">
-                                テストアカウント一覧.md
+                            <a href="{{ route('test.accounts') }}" target="_blank" class="text-decoration-none">
+                                テストアカウント一覧ページ
                             </a>
                             をご確認ください。
                         </p>

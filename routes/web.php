@@ -120,3 +120,6 @@ Route::middleware('auth')->group(function () {
     // ロール別マニュアル
     Route::get('/manual', [ManualController::class, 'show'])->name('manual.show');
 });
+
+// テストアカウント一覧（認証不要でアクセス可能）
+Route::get('/test-accounts', [ManualController::class, 'testAccounts'])->name('test.accounts');
