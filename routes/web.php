@@ -4,6 +4,14 @@ use Illuminate\Support\Facades\Route;
 
 Auth::routes();
 
+// ロール別ログインルート
+Route::get('/login/{role}', [App\Http\Controllers\Auth\LoginController::class, 'showRoleLoginForm'])
+    ->where('role', 'student|teacher|admin')
+    ->name('login.role');
+Route::post('/login/{role}', [App\Http\Controllers\Auth\LoginController::class, 'roleLogin'])
+    ->where('role', 'student|teacher|admin')
+    ->name('login.role.post');
+
 // 緊急用：GETリクエストでログアウト（デバッグ用）
 Route::get('/force-logout', [App\Http\Controllers\HomeController::class, 'forceLogout'])->name('force.logout');
 
@@ -120,3 +128,6 @@ Route::middleware('auth')->group(function () {
     // ロール別マニュアル
     Route::get('/manual', [ManualController::class, 'show'])->name('manual.show');
 });
+
+// テストアカウント一覧（認証不要でアクセス可能）
+Route::get('/test-accounts', [ManualController::class, 'testAccounts'])->name('test.accounts');
