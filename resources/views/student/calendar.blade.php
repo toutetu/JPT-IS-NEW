@@ -9,15 +9,19 @@
   @endif
 
   <!-- 年月ナビゲーション -->
+  @php
+    $prevDate = \Carbon\Carbon::create($year, $month, 1)->subMonth();
+    $nextDate = \Carbon\Carbon::create($year, $month, 1)->addMonth();
+  @endphp
   <div class="d-flex justify-content-between align-items-center mb-4">
-    <a href="{{ route('student.calendar', ['year' => $year, 'month' => $month - 1]) }}" 
+    <a href="{{ route('student.calendar', ['year' => $prevDate->year, 'month' => $prevDate->month]) }}" 
        class="btn btn-outline-secondary">
       ← 前月
     </a>
     
     <h2 class="h5 mb-0">{{ $year }}年{{ $month }}月</h2>
     
-    <a href="{{ route('student.calendar', ['year' => $year, 'month' => $month + 1]) }}" 
+    <a href="{{ route('student.calendar', ['year' => $nextDate->year, 'month' => $nextDate->month]) }}" 
        class="btn btn-outline-secondary">
       次月 →
     </a>
