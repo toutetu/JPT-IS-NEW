@@ -49,11 +49,16 @@ class DailyLogController extends Controller
         abort_if(Auth::user()->role !== 'student', 403);
 
         // 年月の取得（デフォルトは現在の年月）
-        $year = $request->get('year', now()->year);
-        $month = $request->get('month', now()->month);
-        
+        $year = (int) $request->get('year', now()->year);
+        $month = (int) $request->get('month', now()->month);
+
+        // 月の範囲を正規化（0月→前年12月、13月→翌年1月など）
+        $date = Carbon::create($year, 1, 1)->addMonths($month - 1);
+        $year = $date->year;
+        $month = $date->month;
+
         // カレンダーの開始日と終了日を計算
-        $startDate = Carbon::create($year, $month, 1)->startOfMonth();
+        $startDate = $date->copy()->startOfMonth();
         $endDate = $startDate->copy()->endOfMonth();
         
         // 提出済みの日付を取得
