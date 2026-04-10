@@ -4,6 +4,7 @@
 deploy:
   # デプロイ後に実行するコマンド
   post-deploy:
+    # ユーザーアップロード等で storage/app/public を使う場合向け（マニュアル固定画像は public/images/manual/ を推奨）
     - php artisan storage:link --force
     - php artisan migrate --force
     - php artisan config:cache
@@ -13,4 +14,7 @@ deploy:
 # 注意事項:
 # - php artisan serve は開発用のため使用不可
 # - 長時間実行されるコマンド（queue:work等）は別途ワーカー設定が必要
+#
+# マニュアル画像について:
+# - storage 配下だけに置くと、PaaS のデプロイで消えやすいです。public/images/manual/ にコミットすると毎回同梱されます。
 
