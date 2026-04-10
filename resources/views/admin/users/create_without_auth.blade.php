@@ -46,7 +46,7 @@
 
             <div class="mb-3">
                 <label class="form-label">名前</label>
-                <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>
+                <input type="text" name="name" class="form-control" value="{{ old('name') }}" required maxlength="255">
             </div>
 
             <div class="mb-3">
@@ -57,9 +57,9 @@
             <div class="mb-3">
                 <label class="form-label">ロール</label>
                 <select name="role" class="form-select" required>
-                    <option value="student" @selected(old('role')==='student')>student</option>
-                    <option value="teacher" @selected(old('role')==='teacher')>teacher</option>
-                    <option value="admin"   @selected(old('role')==='admin')>admin</option>
+                    <option value="student" @selected(old('role')==='student')>生徒（student）</option>
+                    <option value="teacher" @selected(old('role')==='teacher')>教師（teacher）</option>
+                    <option value="admin"   @selected(old('role')==='admin')>管理者（admin）</option>
                 </select>
             </div>
 

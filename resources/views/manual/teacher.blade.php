@@ -50,7 +50,7 @@
             <h2 class="h4 mb-0"><span class="badge bg-light text-info me-2 fs-6">1</span>ログイン</h2>
         </div>
         <div class="card-body">
-            <div class="border-start border-info border-4 ps-3 mb-4">
+            <div class="border-start border-info border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="login-screen">
                     <span class="badge bg-info me-2">1-1</span>ログイン画面 
                     <small class="ms-2"><a href="{{ url('/login') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info">＜リンク＞</a></small>
@@ -69,7 +69,7 @@
                     <li class="list-group-item">メールアドレスとパスワードを入力</li>
                     <li class="list-group-item">「ログイン」をクリック</li>
                 </ol>
-                <img src="{{ asset('storage/manual/login.png') }}" alt="ログイン画面" class="img-fluid border border-3 border-info mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'login.png', 'alt' => 'ログイン画面', 'border' => 'border-info'])
             </div>
         </div>
     </div>
@@ -79,7 +79,7 @@
             <h2 class="h4 mb-0"><span class="badge bg-light text-danger me-2 fs-6">2</span>提出状況（担当クラス）</h2>
         </div>
         <div class="card-body">
-            <div class="border-start border-danger border-4 ps-3 mb-4">
+            <div class="border-start border-danger border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="submission-dashboard">
                     <span class="badge bg-danger me-2">2-1</span>提出状況ダッシュボード 
                     <small class="ms-2"><a href="{{ url('/teacher/daily-logs') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-danger">＜リンク＞</a></small>
@@ -101,7 +101,7 @@
                     <li class="list-group-item"><strong>詳細確認</strong>: 「詳細」ボタンで内容を確認</li>
                     <li class="list-group-item"><strong>既読処理</strong>: 「既読にする」ボタンで既読に変更</li>
                 </ol>
-                <img src="{{ asset('storage/manual/teacher_daily_logs_index.png') }}" alt="提出状況一覧" class="img-fluid border border-3 border-danger mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'teacher_daily_logs_index.png', 'alt' => '提出状況一覧', 'border' => 'border-danger'])
             </div>
         </div>
     </div>
@@ -111,7 +111,7 @@
             <h2 class="h4 mb-0"><span class="badge bg-light text-primary me-2 fs-6">3</span>生徒別過去記録</h2>
         </div>
         <div class="card-body">
-            <div class="border-start border-primary border-4 ps-3 mb-4">
+            <div class="border-start border-primary border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="student-list">
                     <span class="badge bg-primary me-2">3-1</span>担当クラス生徒一覧 
                     <small class="ms-2"><a href="{{ url('/teacher/students') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">＜リンク＞</a></small>
@@ -129,10 +129,10 @@
                     <li class="list-group-item"><strong>生徒選択</strong>: 確認したい生徒の「過去記録」をクリック</li>
                     <li class="list-group-item"><strong>記録確認</strong>: その生徒の過去の連絡帳記録を確認</li>
                 </ol>
-                <img src="{{ asset('storage/manual/teacher_students_index.png') }}" alt="生徒一覧" class="img-fluid border border-3 border-primary mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'teacher_students_index.png', 'alt' => '生徒一覧', 'border' => 'border-primary'])
             </div>
             
-            <div class="border-start border-primary border-4 ps-3 mb-4">
+            <div class="border-start border-primary border-4 px-3 mb-4">
                 <h3 class="h5 mt-4" id="student-logs">
                     <span class="badge bg-primary me-2">3-2</span>生徒別過去記録一覧 
                     <small class="ms-2"><a href="{{ url('/teacher/students/8/logs') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">＜リンク＞</a></small>
@@ -152,7 +152,7 @@
                     <li class="list-group-item"><strong>詳細確認</strong>: 各記録の「詳細」ボタンで内容確認</li>
                     <li class="list-group-item"><strong>既読処理</strong>: 未読の場合は既読に変更可能</li>
                 </ol>
-                <img src="{{ asset('storage/manual/teacher_student_logs.png') }}" alt="生徒の過去記録" class="img-fluid border border-3 border-primary mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'teacher_student_logs.png', 'alt' => '生徒の過去記録', 'border' => 'border-primary'])
             </div>
         </div>
     </div>
@@ -162,7 +162,7 @@
             <h2 class="h4 mb-0"><span class="badge bg-light text-success me-2 fs-6">4</span>既読処理</h2>
         </div>
         <div class="card-body">
-            <div class="border-start border-success border-4 ps-3 mb-4">
+            <div class="border-start border-success border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="log-detail">
                     <span class="badge bg-success me-2">4-1</span>連絡帳詳細画面 
                     <small class="ms-2"><a href="{{ url('/teacher/daily-logs/1') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success">＜リンク＞</a></small>
@@ -185,7 +185,7 @@
                     <li class="list-group-item"><strong>既読処理</strong>: 「既読にする」ボタンをクリック</li>
                     <li class="list-group-item"><strong>戻る</strong>: 一覧画面に戻る</li>
                 </ol>
-                <img src="{{ asset('storage/manual/teacher_daily_log_show.png') }}" alt="提出詳細" class="img-fluid border border-3 border-success mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'teacher_daily_log_show.png', 'alt' => '提出詳細', 'border' => 'border-success'])
             </div>
         </div>
     </div>
@@ -195,7 +195,7 @@
             <h2 class="h4 mb-0"><span class="badge bg-light text-warning me-2 fs-6">5</span>マニュアル/ログアウト</h2>
         </div>
         <div class="card-body">
-            <div class="border-start border-warning border-4 ps-3 mb-4">
+            <div class="border-start border-warning border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="nav-top">
                     <span class="badge bg-warning text-dark me-2">5-1</span>ナビゲーション（右上）
                 </h3>
@@ -213,7 +213,7 @@
                     <li class="list-group-item"><strong>マニュアル</strong>: クリックで本ページを表示</li>
                     <li class="list-group-item"><strong>ログアウト</strong>: クリックでサインアウト</li>
                 </ol>
-                <img src="{{ asset('storage/manual/teacher_nav_top.png') }}" alt="先生ナビゲーション" class="img-fluid border border-3 border-warning mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'teacher_nav_top.png', 'alt' => '先生ナビゲーション', 'border' => 'border-warning'])
             </div>
         </div>
     </div>

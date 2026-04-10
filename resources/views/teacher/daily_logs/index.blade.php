@@ -88,18 +88,18 @@
     <tbody>
       @forelse($logs as $log)
         <tr>
-          <td>
+          <td class="align-top">
             {{ \Carbon\Carbon::parse($log->target_date)->format('Y-m-d') }}
             ({{ ['日','月','火','水','木','金','土'][\Carbon\Carbon::parse($log->target_date)->dayOfWeek] }})
           </td>
-          <td>{{ $log->student_name }}</td>
-          <td>{{ $log->health_score }}</td>
-          <td>{{ $log->mental_score }}</td>
-          {{-- 本文（長文対策：先頭100文字まで／左上詰め） --}}
+          <td class="align-top">{{ $log->student_name }}</td>
+          <td class="align-top">{{ $log->health_score }}</td>
+          <td class="align-top">{{ $log->mental_score }}</td>
+          {{-- 本文（長文対策：先頭100文字まで／改行は維持） --}}
           <td class="text-start align-top" style="max-width: 300px; white-space: pre-wrap;">
             {{ \Illuminate\Support\Str::limit($log->body, 100, '…') }}
           </td>
-          <td>
+          <td class="align-top">
             @if($log->read_at)
               👍 既読（{{ \Carbon\Carbon::parse($log->read_at)->format('Y-m-d') }}
               ({{ ['日','月','火','水','木','金','土'][\Carbon\Carbon::parse($log->read_at)->dayOfWeek] }})）
@@ -108,20 +108,19 @@
             @endif
           </td>
 
-          <td class="d-flex gap-1">
-            {{-- 詳細ページへのリンク --}}
-            <a class="btn btn-outline-secondary btn-sm"
-              href="{{ route('teacher.daily_logs.show', ['id' => $log->id, 'date' => $selected]) }}">
-              詳細
-            </a>
-
-            {{-- 既読ボタン：一覧でも即操作可 --}}
-            @if(!$log->read_at)
-              <form method="post" action="{{ route('teacher.daily_logs.read', $log->id) }}">
-                @csrf
-                <button class="btn btn-outline-primary btn-sm" type="submit">既読にする</button>
-              </form>
-            @endif
+          <td class="align-top">
+            <div class="d-flex flex-column gap-1 align-items-start">
+              <a class="btn btn-outline-secondary btn-sm"
+                href="{{ route('teacher.daily_logs.show', ['id' => $log->id, 'date' => $selected]) }}">
+                詳細
+              </a>
+              @if(!$log->read_at)
+                <form method="post" action="{{ route('teacher.daily_logs.read', $log->id) }}" class="m-0">
+                  @csrf
+                  <button class="btn btn-outline-primary btn-sm" type="submit">既読にする</button>
+                </form>
+              @endif
+            </div>
           </td>
         </tr>
       @empty

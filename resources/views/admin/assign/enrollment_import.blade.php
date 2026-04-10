@@ -66,16 +66,22 @@
           </tr>
         </thead>
         <tbody>
-          @foreach($classes->groupBy('grade.name') as $gradeName => $gradeClasses)
-            @foreach($gradeClasses as $class)
-              <tr>
-                @if($loop->first)
-                  <td rowspan="{{ $gradeClasses->count() }}">{{ $gradeName }}</td>
-                @endif
-                <td>{{ $class->name }}</td>
-              </tr>
+          @if($classes->isEmpty())
+            <tr>
+              <td colspan="2" class="text-muted">登録されているクラスがありません。クラス管理でクラスを作成してください。</td>
+            </tr>
+          @else
+            @foreach($classes->groupBy(fn ($c) => $c->grade?->name ?? '（学年未設定）') as $gradeName => $gradeClasses)
+              @foreach($gradeClasses as $class)
+                <tr>
+                  @if($loop->first)
+                    <td rowspan="{{ $gradeClasses->count() }}">{{ $gradeName }}</td>
+                  @endif
+                  <td>{{ $class->name }}</td>
+                </tr>
+              @endforeach
             @endforeach
-          @endforeach
+          @endif
         </tbody>
       </table>
     </div>

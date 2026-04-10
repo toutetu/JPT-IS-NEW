@@ -43,7 +43,7 @@ class StoreUserRequest extends FormRequest
             'email.email' => '有効なメールアドレスを入力してください。',
             'email.unique' => 'このメールアドレスは既に使用されています。',
             'role.required' => 'ロールは必須です。',
-            'role.in' => 'ロールは student, teacher, admin のいずれかを選択してください。',
+            'role.in' => 'ロールは 生徒・教師・管理者 のいずれかを選択してください。',
             'password.required' => 'パスワードは必須です。',
             'password.min' => 'パスワードは8文字以上で入力してください。',
         ];

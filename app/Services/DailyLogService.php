@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\DailyLog;
 use App\Models\User;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
 
 class DailyLogService
 {

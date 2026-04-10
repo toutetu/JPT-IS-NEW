@@ -54,7 +54,7 @@
         <div class="card-body">
             <p class="lead mb-4">「ユーザー管理」からユーザー一覧・作成・削除・CSVインポートを行います。</p>
             
-            <div class="border-start border-primary border-4 ps-3 mb-4">
+            <div class="border-start border-primary border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="user-list">
                     <span class="badge bg-primary me-2">1-1</span>ユーザー一覧画面 
                     <small class="ms-2"><a href="{{ url('/admin/users') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">＜リンク＞</a></small>
@@ -77,25 +77,25 @@
                     <li class="list-group-item"><strong>担任割当変更</strong>: 担任の「担任割当を変更」ボタン</li>
                     <li class="list-group-item"><strong>CSV一括割当</strong>: 「在籍を変更（CSV一括登録）」ボタン</li>
                 </ol>
-                <img src="{{ asset('storage/manual/admin_users_index.png') }}" alt="ユーザー一覧" class="img-fluid border border-3 border-primary mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'admin_users_index.png', 'alt' => 'ユーザー一覧', 'border' => 'border-primary'])
             </div>
             
-            <div class="border-start border-primary border-4 ps-3 mb-4">
+            <div class="border-start border-primary border-4 px-3 mb-4">
                 <h3 class="h5 mt-4" id="user-create">
                     <span class="badge bg-primary me-2">1-2</span>ユーザー作成画面 
                     <small class="ms-2"><a href="{{ url('/admin/users/create') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">＜リンク＞</a></small>
                 </h3>
-                <img src="{{ asset('storage/manual/admin_users_create.png') }}" alt="ユーザー作成" class="img-fluid border border-3 border-primary mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'admin_users_create.png', 'alt' => 'ユーザー作成', 'border' => 'border-primary'])
             </div>
             
-            <div class="border-start border-primary border-4 ps-3 mb-4">
+            <div class="border-start border-primary border-4 px-3 mb-4">
                 <h3 class="h5 mt-4" id="user-delete">
                     <span class="badge bg-primary me-2">1-3</span>ユーザー削除画面
                 </h3>
-                <img src="{{ asset('storage/manual/admin_users_delete.png') }}" alt="ユーザー削除" class="img-fluid border border-3 border-primary mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'admin_users_delete.png', 'alt' => 'ユーザー削除', 'border' => 'border-primary'])
             </div>
             
-            <div class="border-start border-primary border-4 ps-3 mb-4">
+            <div class="border-start border-primary border-4 px-3 mb-4">
                 <h3 class="h5 mt-4" id="csv-import">
                     <span class="badge bg-primary me-2">1-4</span>CSV一括登録機能 
                     <small class="ms-2"><a href="{{ url('/admin/users/import') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">＜リンク＞</a></small>
@@ -111,7 +111,7 @@
                     <li class="list-group-item">「登録する」ボタンをクリック</li>
                     <li class="list-group-item">結果（成功件数・エラー件数）を確認</li>
                 </ol>
-                <img src="{{ asset('storage/manual/admin_users_import.png') }}" alt="CSVインポート" class="img-fluid border border-3 border-primary mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'admin_users_import.png', 'alt' => 'CSVインポート', 'border' => 'border-primary'])
             </div>
         </div>
     </div>
@@ -124,7 +124,7 @@
         <div class="card-body">
             <p class="lead mb-4">管理メニューから在籍割当・担任割当を実行します。</p>
             
-            <div class="border-start border-success border-4 ps-3 mb-4">
+            <div class="border-start border-success border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="enrollment-assign">
                     <span class="badge bg-success me-2">2-1</span>生徒在籍割当画面 
                     <small class="ms-2"><a href="{{ url('/admin/assign/enrollment') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success">＜リンク＞</a></small>
@@ -145,10 +145,10 @@
                     <li class="list-group-item"><strong>新クラス選択</strong>: 新しい在籍クラスを選択</li>
                     <li class="list-group-item"><strong>保存</strong>: 「割当を保存」ボタンで変更</li>
                 </ol>
-                <img src="{{ asset('storage/manual/admin_assign_enrollment.png') }}" alt="在籍割当" class="img-fluid border border-3 border-success mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'admin_assign_enrollment.png', 'alt' => '在籍割当', 'border' => 'border-success'])
             </div>
             
-            <div class="border-start border-success border-4 ps-3 mb-4">
+            <div class="border-start border-success border-4 px-3 mb-4">
                 <h3 class="h5 mt-4" id="homeroom-assign">
                     <span class="badge bg-success me-2">2-2</span>担任割当画面 
                     <small class="ms-2"><a href="{{ url('/admin/assign/homeroom') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success">＜リンク＞</a></small>
@@ -169,10 +169,10 @@
                     <li class="list-group-item"><strong>新クラス選択</strong>: 新しい担当クラスを選択</li>
                     <li class="list-group-item"><strong>保存</strong>: 「割当を保存」ボタンで変更</li>
                 </ol>
-                <img src="{{ asset('storage/manual/admin_assign_homeroom.png') }}" alt="担任割当" class="img-fluid border border-3 border-success mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'admin_assign_homeroom.png', 'alt' => '担任割当', 'border' => 'border-success'])
             </div>
             
-            <div class="border-start border-success border-4 ps-3 mb-4">
+            <div class="border-start border-success border-4 px-3 mb-4">
                 <h3 class="h5 mt-4" id="csv-enrollment">
                     <span class="badge bg-success me-2">2-3</span>CSV一括クラス割り当て機能 
                     <small class="ms-2"><a href="{{ url('/admin/assign/enrollment/import') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success">＜リンク＞</a></small>
@@ -189,7 +189,7 @@
                     <li class="list-group-item">「実行する」ボタンをクリック</li>
                     <li class="list-group-item">結果（成功件数・エラー詳細）を確認</li>
                 </ol>
-                <img src="{{ asset('storage/manual/admin_enrollment_csv.png') }}" alt="在籍CSV一括登録" class="img-fluid border border-3 border-success mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'admin_enrollment_csv.png', 'alt' => '在籍CSV一括登録', 'border' => 'border-success'])
             </div>
         </div>
     </div>
@@ -202,7 +202,7 @@
         <div class="card-body">
             <p class="lead mb-4">「クラス管理」からクラスの追加・削除・担任変更を行います。</p>
             
-            <div class="border-start border-info border-4 ps-3 mb-4">
+            <div class="border-start border-info border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="classroom-list">
                     <span class="badge bg-info me-2">3-1</span>クラス一覧画面 
                     <small class="ms-2"><a href="{{ url('/admin/classrooms') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info">＜リンク＞</a></small>
@@ -302,10 +302,10 @@
                     </ul>
                 </div>
                 
-                <img src="{{ asset('storage/manual/admin_classrooms_index.png') }}" alt="クラス一覧" class="img-fluid border border-3 border-info mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'admin_classrooms_index.png', 'alt' => 'クラス一覧', 'border' => 'border-info'])
             </div>
             
-            <div class="border-start border-info border-4 ps-3 mb-4">
+            <div class="border-start border-info border-4 px-3 mb-4">
                 <h3 class="h5 mt-4" id="classroom-create">
                     <span class="badge bg-info me-2">3-2</span>クラス作成画面 
                     <small class="ms-2"><a href="{{ url('/admin/classrooms/create') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info">＜リンク＞</a></small>
@@ -417,10 +417,10 @@
                     </ul>
                 </div>
                 
-                <img src="{{ asset('storage/manual/admin_classrooms_create.png') }}" alt="クラス作成" class="img-fluid border border-3 border-info mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'admin_classrooms_create.png', 'alt' => 'クラス作成', 'border' => 'border-info'])
             </div>
             
-            <div class="border-start border-info border-4 ps-3 mb-4">
+            <div class="border-start border-info border-4 px-3 mb-4">
                 <h3 class="h5 mt-4" id="classroom-delete">
                     <span class="badge bg-info me-2">3-3</span>クラス削除画面
                 </h3>
@@ -554,7 +554,7 @@
                     </div>
                 </div>
                 
-                <img src="{{ asset('storage/manual/admin_classrooms_delete.png') }}" alt="クラス削除" class="img-fluid border border-3 border-info mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'admin_classrooms_delete.png', 'alt' => 'クラス削除', 'border' => 'border-info'])
             </div>
         </div>
     </div>
@@ -565,7 +565,7 @@
             <h2 class="h4 mb-0"><span class="badge bg-light text-warning me-2 fs-6">4</span>ナビゲーション</h2>
         </div>
         <div class="card-body">
-            <div class="border-start border-warning border-4 ps-3 mb-4">
+            <div class="border-start border-warning border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="nav-top">
                     <span class="badge bg-warning text-dark me-2">4-1</span>ナビゲーション（右上）
                 </h3>
@@ -583,7 +583,7 @@
                     <li class="list-group-item"><strong>マニュアル</strong>: クリックでロール別マニュアルを表示</li>
                     <li class="list-group-item"><strong>ログアウト</strong>: クリックで安全にサインアウト</li>
                 </ol>
-                <img src="{{ asset('storage/manual/admin_nav_top.png') }}" alt="管理者ナビゲーション" class="img-fluid border border-3 border-warning mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'admin_nav_top.png', 'alt' => '管理者ナビゲーション', 'border' => 'border-warning'])
             </div>
         </div>
     </div>

@@ -55,7 +55,7 @@
             <h2 class="h4 mb-0"><span class="badge bg-light text-info me-2 fs-6">1</span>ログイン</h2>
         </div>
         <div class="card-body">
-            <div class="border-start border-info border-4 ps-3 mb-4">
+            <div class="border-start border-info border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="login-screen">
                     <span class="badge bg-info me-2">1-1</span>ログイン画面 
                     <small class="ms-2"><a href="{{ url('/login') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info">＜リンク＞</a></small>
@@ -74,7 +74,7 @@
                     <li class="list-group-item">メールアドレスとパスワードを入力</li>
                     <li class="list-group-item">「ログイン」をクリック</li>
                 </ol>
-                <img src="{{ asset('storage/manual/login.png') }}" alt="ログイン画面" class="img-fluid border border-3 border-info mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'login.png', 'alt' => 'ログイン画面', 'border' => 'border-info'])
             </div>
         </div>
     </div>
@@ -84,7 +84,7 @@
             <h2 class="h4 mb-0"><span class="badge bg-light text-success me-2 fs-6">2</span>マイ連絡帳の確認・提出</h2>
         </div>
         <div class="card-body">
-            <div class="border-start border-success border-4 ps-3 mb-4">
+            <div class="border-start border-success border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="daily-logs-list">
                     <span class="badge bg-success me-2">2-1</span>マイ連絡帳一覧画面 
                     <small class="ms-2"><a href="{{ url('/student/daily-logs') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success">＜リンク＞</a></small>
@@ -114,10 +114,10 @@
                     「開始日」「終了日」を指定して「検索」を押すと対象期間のみ表示されます。<br>
                     「リセット」で検索条件を解除して全件表示に戻ります。
                 </div>
-                <img src="{{ asset('storage/manual/student_daily_logs_index.png') }}" alt="マイ連絡帳一覧" class="img-fluid border border-3 border-success mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'student_daily_logs_index.png', 'alt' => 'マイ連絡帳一覧', 'border' => 'border-success'])
             </div>
             
-            <div class="border-start border-success border-4 ps-3 mb-4">
+            <div class="border-start border-success border-4 px-3 mb-4">
                 <h3 class="h5 mt-4" id="daily-logs-create">
                     <span class="badge bg-success me-2">2-2</span>新規提出画面 
                     <small class="ms-2"><a href="{{ url('/student/daily-logs/create') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success">＜リンク＞</a></small>
@@ -145,10 +145,10 @@
                     <li class="list-group-item">本文を入力</li>
                     <li class="list-group-item">「提出」ボタンをクリック</li>
                 </ol>
-                <img src="{{ asset('storage/manual/student_daily_log_create.png') }}" alt="連絡帳作成" class="img-fluid border border-3 border-success mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'student_daily_log_create.png', 'alt' => '連絡帳作成', 'border' => 'border-success'])
             </div>
             
-            <div class="border-start border-success border-4 ps-3 mb-4">
+            <div class="border-start border-success border-4 px-3 mb-4">
                 <h3 class="h5 mt-4" id="daily-logs-detail">
                     <span class="badge bg-success me-2">2-3</span>詳細・編集画面 
                     <small class="ms-2"><a href="{{ url('/student/daily-logs/1') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success">＜リンク＞</a></small>
@@ -178,7 +178,7 @@
             <h2 class="h4 mb-0"><span class="badge bg-light text-warning me-2 fs-6">3</span>提出カレンダー</h2>
         </div>
         <div class="card-body">
-            <div class="border-start border-warning border-4 ps-3 mb-4">
+            <div class="border-start border-warning border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="calendar-screen">
                     <span class="badge bg-warning text-dark me-2">3-1</span>提出カレンダー画面 
                     <small class="ms-2"><a href="{{ url('/student/calendar') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-warning">＜リンク＞</a></small>
@@ -199,7 +199,7 @@
                     <li class="list-group-item"><strong>月の移動</strong>: 前月・次月ボタンで移動</li>
                     <li class="list-group-item"><strong>提出状況確認</strong>: 提出済みの日は「済」マークで表示</li>
                 </ol>
-                <img src="{{ asset('storage/manual/student_calendar.png') }}" alt="提出カレンダー" class="img-fluid border border-3 border-warning mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'student_calendar.png', 'alt' => '提出カレンダー', 'border' => 'border-warning'])
             </div>
         </div>
     </div>
@@ -209,7 +209,7 @@
             <h2 class="h4 mb-0"><span class="badge bg-light text-secondary me-2 fs-6">4</span>マニュアルの場所</h2>
         </div>
         <div class="card-body">
-            <div class="border-start border-secondary border-4 ps-3 mb-4">
+            <div class="border-start border-secondary border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="nav-top">
                     <span class="badge bg-secondary me-2">4-1</span>ナビゲーション（右上） 
                     <small class="ms-2"><a href="{{ url('/manual') }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">＜リンク＞</a></small>
@@ -228,7 +228,7 @@
                     <li class="list-group-item"><strong>マニュアル</strong>: クリックで本ページを表示</li>
                     <li class="list-group-item"><strong>ログアウト</strong>: クリックでサインアウト</li>
                 </ol>
-                <img src="{{ asset('storage/manual/student_nav_top.png') }}" alt="生徒ナビゲーション" class="img-fluid border border-3 border-secondary mb-3 shadow-sm">
+                @include('manual.partials.screenshot', ['file' => 'student_nav_top.png', 'alt' => '生徒ナビゲーション', 'border' => 'border-secondary'])
             </div>
         </div>
     </div>
@@ -238,7 +238,7 @@
             <h2 class="h4 mb-0"><span class="badge bg-light text-danger me-2 fs-6">5</span>ログアウト</h2>
         </div>
         <div class="card-body">
-            <div class="border-start border-danger border-4 ps-3 mb-4">
+            <div class="border-start border-danger border-4 px-3 mb-4">
                 <h3 class="h5 mt-3" id="logout-method">
                     <span class="badge bg-danger me-2">5-1</span>ログアウト方法
                 </h3>

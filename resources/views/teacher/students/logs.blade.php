@@ -125,16 +125,16 @@
       <tbody>
         @foreach($logs as $log)
           <tr>
-            <td>
+            <td class="align-top">
               {{ \Carbon\Carbon::parse($log->target_date)->format('Y-m-d') }}
               ({{ $w[\Carbon\Carbon::parse($log->target_date)->dayOfWeek] }})
             </td>
-            <td>
+            <td class="align-top">
               <span class="badge bg-{{ $log->health_score >= 4 ? 'success' : ($log->health_score >= 3 ? 'warning' : 'danger') }}">
                 {{ $log->health_score }}
               </span>
             </td>
-            <td>
+            <td class="align-top">
               <span class="badge bg-{{ $log->mental_score >= 4 ? 'success' : ($log->mental_score >= 3 ? 'warning' : 'danger') }}">
                 {{ $log->mental_score }}
               </span>
@@ -142,10 +142,10 @@
             <td class="text-start align-top" style="max-width: 300px; white-space: pre-wrap;">
               {{ \Illuminate\Support\Str::limit($log->body, 100, '…') }}
             </td>
-            <td>
+            <td class="align-top">
               {{ \Carbon\Carbon::parse($log->submitted_at)->format('Y-m-d H:i') }}
             </td>
-            <td>
+            <td class="align-top">
               @if($log->read_at)
                 <span class="text-success">
                   👍 既読<br>
@@ -155,17 +155,19 @@
                 <span class="text-danger">未読</span>
               @endif
             </td>
-            <td>
-              <a class="btn btn-outline-secondary btn-sm" 
-                 href="{{ route('teacher.daily_logs.show', ['id' => $log->id, 'date' => $log->target_date]) }}">
-                詳細
-              </a>
-              @if(!$log->read_at)
-                <form method="post" action="{{ route('teacher.daily_logs.read', $log->id) }}" class="d-inline">
-                  @csrf
-                  <button class="btn btn-outline-primary btn-sm" type="submit">既読にする</button>
-                </form>
-              @endif
+            <td class="align-top">
+              <div class="d-flex flex-column gap-1 align-items-start">
+                <a class="btn btn-outline-secondary btn-sm"
+                   href="{{ route('teacher.daily_logs.show', ['id' => $log->id, 'date' => $log->target_date]) }}">
+                  詳細
+                </a>
+                @if(!$log->read_at)
+                  <form method="post" action="{{ route('teacher.daily_logs.read', $log->id) }}" class="m-0">
+                    @csrf
+                    <button class="btn btn-outline-primary btn-sm" type="submit">既読にする</button>
+                  </form>
+                @endif
+              </div>
             </td>
           </tr>
         @endforeach

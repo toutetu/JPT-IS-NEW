@@ -89,7 +89,21 @@
           <td>{{ $u->id }}</td>
           <td>{{ $u->name }}</td>
           <td>{{ $u->email }}</td>
-          <td>{{ $u->role }}</td>
+          <td>
+            @switch($u->role)
+              @case('admin')
+                <span class="badge bg-danger">管理者</span>
+                @break
+              @case('teacher')
+                <span class="badge bg-primary">教師</span>
+                @break
+              @case('student')
+                <span class="badge bg-secondary">生徒</span>
+                @break
+              @default
+                {{ $u->role }}
+            @endswitch
+          </td>
           <td>{{ $u->assigned_class ?? '—' }}</td>
           <td>{{ \Carbon\Carbon::parse($u->created_at)->format('Y-m-d') }}</td>
           <td>

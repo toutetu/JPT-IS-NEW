@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\ValidationException;
 
 class UserService
 {
@@ -138,12 +137,11 @@ class UserService
         $errorCount = 0;
         $errors = [];
 
-        // ヘッダー行をスキップ
-        fgetcsv($handle);
-
         DB::beginTransaction();
         try {
-            while (($data = fgetcsv($handle)) !== FALSE) {
+            $lineNumber = 0;
+            while (($data = fgetcsv($handle)) !== false) {
+                $lineNumber++;
                 if (count($data) < 4) {
                     continue;
                 }
@@ -154,7 +152,7 @@ class UserService
                 $password = trim($data[3]);
 
                 // バリデーション
-                $validationResult = $this->validateCsvUserData($name, $email, $role, $password, $successCount + $errorCount + 1);
+                $validationResult = $this->validateCsvUserData($name, $email, $role, $password, $lineNumber);
                 if (!$validationResult['valid']) {
                     $errorCount++;
                     $errors[] = $validationResult['error'];
@@ -164,7 +162,7 @@ class UserService
                 // 重複チェック
                 if (User::where('email', $email)->exists()) {
                     $errorCount++;
-                    $errors[] = "行 " . ($successCount + $errorCount + 1) . ": メールアドレスが既に存在します: $email";
+                    $errors[] = "行 {$lineNumber}: メールアドレスが既に存在します: $email";
                     continue;
                 }
 
@@ -203,6 +201,13 @@ class UserService
             return [
                 'valid' => false,
                 'error' => "行 $rowNumber: 必須項目が不足しています"
+            ];
+        }
+
+        if (mb_strlen($name) > 255) {
+            return [
+                'valid' => false,
+                'error' => "行 $rowNumber: 名前は255文字以内で入力してください"
             ];
         }
 

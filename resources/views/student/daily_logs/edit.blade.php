@@ -29,7 +29,7 @@
 
     <div class="mb-3">
       <label class="form-label">対象日</label>
-      <input type="date" name="target_date" class="form-control" value="{{ old('target_date', $log->target_date) }}">
+      <input type="date" name="target_date" class="form-control" value="{{ old('target_date', $log->target_date?->format('Y-m-d')) }}">
     </div>
 
     <div class="mb-3">

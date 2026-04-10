@@ -42,12 +42,11 @@ class AssignmentService
         $errorCount = 0;
         $errors = [];
 
-        // ヘッダー行をスキップ
-        fgetcsv($handle);
-
         DB::beginTransaction();
         try {
-            while (($data = fgetcsv($handle)) !== FALSE) {
+            $lineNumber = 0;
+            while (($data = fgetcsv($handle)) !== false) {
+                $lineNumber++;
                 if (count($data) < 2) {
                     continue;
                 }
@@ -57,7 +56,7 @@ class AssignmentService
 
                 if (empty($email) || empty($classroomName)) {
                     $errorCount++;
-                    $errors[] = "行 " . ($successCount + $errorCount + 1) . ": 必須項目が不足しています";
+                    $errors[] = "行 {$lineNumber}: 必須項目が不足しています";
                     continue;
                 }
 
@@ -66,7 +65,7 @@ class AssignmentService
 
                 if (!$student) {
                     $errorCount++;
-                    $errors[] = "行 " . ($successCount + $errorCount + 1) . ": 生徒が見つかりません: $email";
+                    $errors[] = "行 {$lineNumber}: 生徒が見つかりません: $email";
                     continue;
                 }
 
@@ -75,7 +74,7 @@ class AssignmentService
 
                 if (!$classroom) {
                     $errorCount++;
-                    $errors[] = "行 " . ($successCount + $errorCount + 1) . ": クラスが見つかりません: $classroomName";
+                    $errors[] = "行 {$lineNumber}: クラスが見つかりません: $classroomName";
                     continue;
                 }
 
