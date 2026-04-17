@@ -105,6 +105,13 @@
                 </div>
             </div>
 
+            {{-- マニュアルリンク --}}
+            <div class="text-center mt-4">
+                <a href="{{ route('manual.public', $role) }}" target="_blank" class="btn btn-outline-{{ $config['color'] }} manual-btn">
+                    <i class="fas fa-book me-2"></i>{{ $config['label'] }}向け操作マニュアルを見る
+                </a>
+            </div>
+
             {{-- テスト用アカウント情報 --}}
             <div class="card mt-4 border-info">
                 <div class="card-header bg-info text-white">
@@ -149,4 +156,24 @@
         </div>
     </div>
 </div>
+
+<style>
+    .manual-btn {
+        display: inline-block;
+        padding: 12px 28px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-width: 2px;
+        border-radius: 8px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .manual-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+    .manual-btn:active {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+</style>
 @endsection

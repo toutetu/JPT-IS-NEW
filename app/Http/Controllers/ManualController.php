@@ -32,8 +32,22 @@ class ManualController extends Controller
 
     public function testAccounts()
     {
-        // 認証不要でアクセス可能
         return view('test-accounts');
+    }
+
+    /**
+     * ログインページからアクセス可能なロール別マニュアル（認証不要）
+     */
+    public function showPublic(string $role)
+    {
+        $view = match ($role) {
+            'student' => 'manual.student',
+            'teacher' => 'manual.teacher',
+            'admin'   => 'manual.admin',
+            default   => abort(404),
+        };
+
+        return view($view, ['user' => null]);
     }
 }
 

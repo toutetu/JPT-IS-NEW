@@ -131,3 +131,8 @@ Route::middleware('auth')->group(function () {
 
 // テストアカウント一覧（認証不要でアクセス可能）
 Route::get('/test-accounts', [ManualController::class, 'testAccounts'])->name('test.accounts');
+
+// ロール別マニュアル（認証不要・ログインページからアクセス可能）
+Route::get('/manual/{role}', [ManualController::class, 'showPublic'])
+    ->where('role', 'student|teacher|admin')
+    ->name('manual.public');
